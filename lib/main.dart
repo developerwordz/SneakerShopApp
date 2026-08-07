@@ -21,6 +21,12 @@ class MyApp extends StatelessWidget {
           hintStyle:TextStyle(
             fontSize: 30,
           ),
+        ),
+        textTheme: TextTheme(
+          titleMedium: TextStyle(
+            fontWeight: FontWeight.bold,
+            fontSize: 20,
+          )
         )
        ),
 

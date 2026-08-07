@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:shop_app/global_variables.dart';
+import 'package:shop_app/product_cart.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -67,7 +69,7 @@ class _HomePageState extends State<HomePage> {
                 itemBuilder: (context,index){
                   final filter = filters[index];
                   return Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
                     child: GestureDetector(
                       onTap: (){
                         setState(() {
@@ -86,6 +88,20 @@ class _HomePageState extends State<HomePage> {
                   );
                 },
               ),  
+            ),
+            Expanded(
+              child: ListView.builder(
+                itemCount: products.length,
+                itemBuilder: (context, index){
+                  final product = products[index];
+                  return ProductCart(
+                    title: product['title'] as String,
+                    price: product['price'] as double,
+                    image: product['imageURL'] as String,
+
+                  );
+                },
+              ),
             )
           ],
         ),
